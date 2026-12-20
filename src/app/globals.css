@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* Simple Learners design tokens — see docs/DESIGN_SYSTEM.md. Colours come from the logo's six letter blocks. */
+@theme {
+  --color-cream: #fff9f2;
+  --color-line: #f1e6da;
+  --color-ink: #231a33;
+  --color-ink-strong: #1a1423;
+  --color-body: #4a4458;
+  --color-muted: #6b6478;
+  --color-map: #eef1ec; /* map placeholder */
+
+  --color-plum: #2a1f3d;
+  --color-plum-soft: #3a2d52;
+  --color-plum-text: #d8d1e6;
+
+  --color-magenta: #e3137a;
+  --color-magenta-deep: #a80c59;
+  --color-magenta-ink: #c20f68;
+  --color-magenta-soft: #ffe6f1;
+  --color-magenta-tint: #f6d9e6;
+  --color-magenta-hover: #d0106f;
+
+  --color-green: #3fb57a;
+  --color-green-deep: #1e7a4c;
+  --color-green-ink: #12301f;
+  --color-green-soft: #e4f6ec;
+  --color-green-tint: #cdeedb;
+
+  --color-blue: #4a8be0;
+  --color-blue-strong: #2f6fcc; /* AA with white body text */
+  --color-blue-deep: #2c66b5;
+  --color-blue-soft: #e5effc;
+  --color-blue-tint: #cfe0f8;
+
+  --color-purple: #9b2fe0;
+  --color-purple-deep: #7a1fb8;
+  --color-purple-soft: #f1e4fd;
+  --color-purple-tint: #e3ccf9;
+
+  --color-coral: #e5506a;
+  --color-coral-deep: #b8324b;
+  --color-coral-soft: #fde5e9;
+  --color-coral-tint: #f9cbd3;
+
+  --color-yellow: #f5b92a;
+  --color-yellow-deep: #8a5a00;
+  --color-yellow-soft: #fff1c7;
+  --color-yellow-tint: #fce39b;
+
+  --radius-card: 2rem;      /* 32px */
+  --radius-panel: 2.75rem;  /* 44px */
+  --radius-section: 3.5rem; /* 56px */
+
+  --shadow-pop: 0 14px 32px rgba(35, 26, 51, 0.12);
+
+  --animate-bob: bob 3.2s ease-in-out infinite alternate;
+  @keyframes bob {
+    from { transform: translateY(0) rotate(var(--r, 0deg)); }
+    to { transform: translateY(-8px) rotate(var(--r, 0deg)); }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-lato), system-ui, sans-serif;
+  --font-display: var(--font-caprasimo), Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream font-sans text-[17px] leading-[1.65] text-body antialiased; }
+  h1, h2, h3, h4 { @apply font-display font-normal tracking-[-0.01em] text-ink text-balance; }
+  p { @apply text-pretty; }
+  a { @apply transition-colors; }
+  ::selection { background: var(--color-magenta-soft); }
+  :focus-visible { outline: 3px solid var(--color-magenta); outline-offset: 3px; border-radius: 0.5rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-lato), system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Scroll-driven reveal (components/ui/reveal.tsx) */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+      animation-delay: var(--reveal-delay, 0s);
+    }
+  }
+}
